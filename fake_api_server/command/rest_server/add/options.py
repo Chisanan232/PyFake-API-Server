@@ -43,10 +43,12 @@ class AddHTTPMethod(BaseSubCmdAddOption):
 class AddParameters(BaseSubCmdAddOption):
     cli_option: str = "--parameters"
     name: str = "parameters"
-    help_description: str = "Set HTTP request parameter(s) of one specific API."
+    help_description: str = "Set HTTP request parameter(s) of one specific API. [default: no parameter]"
     action: str = "append"
     option_value_type: type = str
-    default_value: str = ""
+    # NOTE: argparse *append* needs a list or None default; a *str* default crashes on the first use of the option.
+    # The effective defaults ([] / ["OK."]) are applied in *SubcmdAddArguments.deserialize*.
+    default_value = None
 
 
 class AddResponseStrategy(BaseSubCmdAddOption):
@@ -60,10 +62,10 @@ class AddResponseStrategy(BaseSubCmdAddOption):
 class AddResponse(BaseSubCmdAddOption):
     cli_option: str = "--response-value"
     name: str = "response_value"
-    help_description: str = "Set HTTP response value of one specific API."
+    help_description: str = "Set HTTP response value of one specific API. [default: 'OK.' for string and file strategy]"
     action: str = "append"
     option_value_type: type = str
-    default_value: str = "OK."
+    default_value = None
 
 
 class BaseFilePath(BaseSubCmdAddOption):
