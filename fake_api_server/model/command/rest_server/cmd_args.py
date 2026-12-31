@@ -77,6 +77,11 @@ class SubcmdAddArguments(_BaseSubCmdArgumentsSavingConfig):
     @classmethod
     def deserialize(cls, args: Namespace) -> "SubcmdAddArguments":
         args.response_strategy = ResponseStrategy(args.response_strategy)
+        # The *append* options default to None so argparse can append; apply the real defaults here.
+        if args.parameters is None:
+            args.parameters = []
+        if args.response_value is None:
+            args.response_value = [] if args.response_strategy is ResponseStrategy.OBJECT else ["OK."]
         if args.parameters:
             args.parameters = list(map(lambda p: json.loads(p), args.parameters))
         if args.response_value:
