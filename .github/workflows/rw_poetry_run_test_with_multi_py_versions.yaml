@@ -66,7 +66,7 @@ jobs:
     strategy:
       matrix:
         python-version: [3.9,'3.10','3.11','3.12','3.13']
-        os: [ubuntu-24.04,ubuntu-22.04,macos-latest,macos-14]
+        os: [ubuntu-24.04,ubuntu-22.04,macos-latest,macos-15]
         test-path: ${{fromJson(inputs.all_test_items_paths)}}
       fail-fast: false    # Fix issue in GitHub Action: FailFast: cancelling since parallel instance has failed
 
